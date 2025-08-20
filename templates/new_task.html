@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}{{ _('New Task') }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title mb-0">
+                    <i class="fas fa-plus me-2"></i>{{ _('Create New Task') }}
+                </h3>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label for="title" class="form-label">{{ _('Title') }} *</label>
+                        <input type="text" class="form-control" id="title" name="title" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="description" class="form-label">{{ _('Description') }}</label>
+                        <textarea class="form-control" id="description" name="description" rows="4"></textarea>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="priority" class="form-label">{{ _('Priority') }}</label>
+                                <select class="form-select" id="priority" name="priority">
+                                    <option value="low">{{ _('Low') }}</option>
+                                    <option value="medium" selected>{{ _('Medium') }}</option>
+                                    <option value="high">{{ _('High') }}</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="status" class="form-label">{{ _('Status') }}</label>
+                                <select class="form-select" id="status" name="status">
+                                    <option value="pending" selected>{{ _('Pending') }}</option>
+                                    <option value="in_progress">{{ _('In Progress') }}</option>
+                                    <option value="completed">{{ _('Completed') }}</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="due_date" class="form-label">{{ _('Due Date') }}</label>
+                        <input type="date" class="form-control" id="due_date" name="due_date">
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <a href="{{ url_for('index') }}" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left me-1"></i>{{ _('Cancel') }}
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save me-1"></i>{{ _('Create Task') }}
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
